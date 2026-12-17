@@ -394,3 +394,26 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 .chip svg { width: 15px; height: 15px; }
 .icon-btn:disabled { opacity: .4; cursor: not-allowed; }
 button.chip { border: 0; cursor: pointer; }
+
+/* ---------- Talk (chat partner) ---------- */
+.talk-head { display: flex; align-items: center; gap: 12px; }
+.avatar { width: 54px; height: 54px; border-radius: 50%; flex: none; display: grid; place-items: center; font-weight: 800; font-size: 24px; color: #fff; background: linear-gradient(135deg, var(--speak), var(--profile)); position: relative; }
+.avatar.speaking::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 3px solid var(--accent); animation: pulse 1.4s ease-out infinite; }
+.chat { display: flex; flex-direction: column; gap: 8px; padding: 4px 0 8px; }
+.bubble { max-width: 84%; padding: 10px 14px; border-radius: 20px; font-size: 17px; line-height: 1.45; white-space: pre-wrap; word-wrap: break-word; text-align: left; font-family: inherit; animation: fadeUp .25s ease both; }
+.bubble.me { align-self: flex-end; background: var(--accent); color: #fff; border-bottom-right-radius: 6px; }
+.bubble.me.live { opacity: .65; }
+.bubble.ai { align-self: flex-start; background: var(--card); color: var(--ink); box-shadow: var(--shadow); border: 0; border-bottom-left-radius: 6px; cursor: pointer; }
+.bubble.typing { display: flex; gap: 5px; padding: 14px 16px; }
+.bubble.typing span { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-3); animation: blink 1.2s infinite ease-in-out; }
+.bubble.typing span:nth-child(2) { animation-delay: .2s; }
+.bubble.typing span:nth-child(3) { animation-delay: .4s; }
+@keyframes blink { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+.fix { align-self: flex-end; max-width: 84%; text-align: left; font: inherit; font-size: 14px; background: var(--ok-bg); color: var(--ink); border: 0; border-radius: 12px; padding: 8px 11px; margin-top: -3px; cursor: pointer; }
+.fix b { color: var(--ok); }
+.talk-bar { position: sticky; bottom: calc(var(--tabbar-h) + var(--safe-b) + 10px); z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; margin-top: 12px; border-radius: 24px; background: color-mix(in srgb, var(--card) 94%, transparent); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: var(--shadow); }
+.talk-bar .col { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 96px; }
+.talk-bar .chip { white-space: nowrap; }
+.talk-mic { width: 76px; height: 76px; }
+.talk-mic svg { width: 32px; height: 32px; }
+.talk-mic:disabled { opacity: .5; }

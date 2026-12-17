@@ -2,13 +2,14 @@
  * Caches the app shell so the app opens offline. Never caches AI requests.
  * Change CACHE when you upload new files so phones pick up the update.
  */
-const CACHE = 'boardroom-english-v1.0.1';
+const CACHE = 'boardroom-english-v1.1.0';
 const SHELL = [
   './',
   './index.html',
   './styles.css',
   './manifest.webmanifest',
   './core.js',
+  './talk.js',
   './speak.js',
   './listen.js',
   './write.js',

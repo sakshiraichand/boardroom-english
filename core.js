@@ -6,7 +6,7 @@
 'use strict';
 (function () {
   const SC = (window.SC = {});
-  SC.version = '1.0.0';
+  SC.version = '1.1.0';
   SC.tabs = {};
 
   /* ------------------------------------------------------------------ */
@@ -368,17 +368,17 @@
     busy: 0,
     noThink: {},
 
-    async raw({ system, prompt, schema, image, maxTokens = 8192, temperature = 0.6, useSchema = true, noThinkCfg = false }) {
+    async raw({ system, prompt, contents, schema, image, maxTokens = 8192, temperature = 0.6, useSchema = true, noThinkCfg = false, model: modelOverride }) {
       const key = SC.getKey();
       if (!key) throw new SCError('nokey', 'Add your free Gemini API key in Settings first.');
       if (!navigator.onLine) throw new SCError('offline', 'You are offline. Connect to the internet and try again.');
-      const model = SC.settings.get().model;
+      const model = modelOverride || SC.settings.get().model;
       if (!SC.validModel(model)) throw new SCError('model', 'The model name in Settings looks wrong. Tap "Test connection" in Settings to pick one.');
 
       const parts = [{ text: prompt }];
       if (image) parts.push({ inlineData: { mimeType: image.mimeType, data: image.data } });
       const body = {
-        contents: [{ role: 'user', parts }],
+        contents: contents || [{ role: 'user', parts }],
         generationConfig: { responseMimeType: 'application/json', temperature, maxOutputTokens: maxTokens },
       };
       if (system) body.systemInstruction = { parts: [{ text: system }] };
@@ -433,10 +433,10 @@
       }
       // Try: full request → without the thinking setting → without the schema. Retry once if Google is busy.
       const tries = [opts, Object.assign({}, opts, { noThinkCfg: true })];
-      if (opts.schema) tries.push(Object.assign({}, opts, { noThinkCfg: true, useSchema: false, prompt: opts.prompt + '\n\nReturn JSON only.' }));
+      if (opts.schema) tries.push(Object.assign({}, opts, { noThinkCfg: true, useSchema: false, prompt: opts.contents ? opts.prompt : opts.prompt + '\n\nReturn JSON only.' }));
       let out = null; let used = opts; let lastErr = null;
       for (const t of tries) {
-        try { out = await this.raw(t); used = t; if (t.noThinkCfg) this.noThink[SC.settings.get().model] = true; break; }
+        try { out = await this.raw(t); used = t; if (t.noThinkCfg) this.noThink[t.model || SC.settings.get().model] = true; break; }
         catch (e) {
           lastErr = e;
           if (e.code === 'server') { await SC.sleep(2500); try { out = await this.raw(t); used = t; break; } catch (e2) { lastErr = e2; if (e2.code !== 'request') throw e2; } }
@@ -450,7 +450,7 @@
         const retry = await this.raw(Object.assign({}, used, {
           temperature: 0.2,
           maxTokens: Math.min(16384, (opts.maxTokens || 8192) + 4096),
-          prompt: used.prompt + '\n\nIMPORTANT: Your last answer was not valid JSON' + (out.finish === 'MAX_TOKENS' ? ' because it was too long. Keep every field shorter.' : '.') + ' Return ONLY valid JSON matching the schema.',
+          prompt: used.contents ? used.prompt : used.prompt + '\n\nIMPORTANT: Your last answer was not valid JSON' + (out.finish === 'MAX_TOKENS' ? ' because it was too long. Keep every field shorter.' : '.') + ' Return ONLY valid JSON matching the schema.',
         }));
         parsed = SC.parseJSON(retry.text);
       }
@@ -733,6 +733,11 @@
         // Chrome sometimes stays "paused" after a cancel. Nudge it.
         try { if (speechSynthesis.paused) speechSynthesis.resume(); } catch (e) { /* ignore */ }
       });
+    },
+    /* iPhone only allows speech after a tap. Call this inside a tap so later replies can speak. */
+    unlock() {
+      if (!this.supported || this._unlocked) return;
+      try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); this._unlocked = true; } catch (e) { /* ignore */ }
     },
     stop() { if (this.supported) { try { if (speechSynthesis.speaking || speechSynthesis.pending || speechSynthesis.paused) speechSynthesis.cancel(); } catch (e) { /* ignore */ } } },
     /* Simple one-tap play using the accent settings. */

@@ -121,11 +121,27 @@
       SC.on('settings', () => { if (this.state === 'idle' && this.visible) this.draw(); });
     },
     show() { this.visible = true; if (this.state === 'idle') this.draw(); },
-    hide() { this.visible = false; },
+    hide() { this.visible = false; if (SC.talk) SC.talk.stop(); },
 
     draw() {
       const el = this.el;
       mount(el, SC.ui.todayStrip ? SC.ui.todayStrip() : null);
+      // Two ways to practise speaking: free talk with the chat partner, or a timed topic.
+      if (!this.sub) this.sub = SC.store.get('speak.sub', 'talk');
+      const partner = SC.str((SC.store.get('talk.settings', {}) || {}).name) || 'Aria';
+      el.appendChild(h('div', { class: 'seg', style: { marginBottom: '14px' } },
+        [['talk', `💬 Talk with ${partner}`], ['session', '⏱ Timed topic']].map(([k, l]) =>
+          h('button', { class: this.sub === k ? 'on' : '', onclick: () => {
+            if (this.state !== 'idle') { SC.toast('Finish your timed talk first.'); return; }
+            if (SC.talk) SC.talk.stop();
+            this.sub = k; SC.store.set('speak.sub', k); this.draw();
+          } }, l))));
+      if (this.sub === 'talk' && SC.talk) {
+        if (!SC.getKey()) el.appendChild(SC.ui.needKey());
+        const box = h('div'); el.appendChild(box);
+        SC.talk.render(box);
+        return;
+      }
       const review = SC.ui.reviewCard({ compact: true });
       if (review) el.appendChild(review);
       const draft = SC.store.get('speak.draft', null);
