@@ -2,23 +2,23 @@
  * Caches the app shell so the app opens offline. Never caches AI requests.
  * Change CACHE when you upload new files so phones pick up the update.
  */
-const CACHE = 'boardroom-english-v1.0.0';
+const CACHE = 'boardroom-english-v1.0.1';
 const SHELL = [
   './',
   './index.html',
   './styles.css',
   './manifest.webmanifest',
-  './js/core.js',
-  './js/speak.js',
-  './js/listen.js',
-  './js/write.js',
-  './js/vocab.js',
-  './js/profile.js',
-  './js/app.js',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/icon-maskable-512.png',
-  './icons/apple-touch-icon.png',
+  './core.js',
+  './speak.js',
+  './listen.js',
+  './write.js',
+  './vocab.js',
+  './profile.js',
+  './app.js',
+  './icon-192.png',
+  './icon-512.png',
+  './icon-maskable-512.png',
+  './apple-touch-icon.png',
 ];
 
 self.addEventListener('install', (event) => {
