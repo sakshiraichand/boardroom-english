@@ -1,0 +1,19 @@
+{
+  "name": "BoardRoom English",
+  "short_name": "BoardRoom",
+  "description": "Daily IELTS and C-suite English coach: speak, listen, write and learn words.",
+  "id": "./",
+  "start_url": "./#speak",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6F3EE",
+  "theme_color": "#FF5A36",
+  "lang": "en",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

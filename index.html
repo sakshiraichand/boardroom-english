@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Security: only load code from this site, only talk to Google's Gemini API. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://generativelanguage.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FF5A36">
+  <meta name="color-scheme" content="light dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="BoardRoom">
+  <meta name="description" content="Daily English and IELTS coach: speak, listen, write and learn words.">
+  <title>BoardRoom English</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar" id="topbar">
+      <div class="topbar-title">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <h1 id="pageTitle">Speak</h1>
+      </div>
+      <div class="topbar-right" id="topbarRight"></div>
+    </header>
+
+    <div class="offline-banner hidden" id="offlineBanner" role="status">You are offline. Saved lessons still work. New AI lessons need internet.</div>
+
+    <main id="views">
+      <section class="view" id="view-speak" data-tab="speak" aria-label="Speak"></section>
+      <section class="view" id="view-listen" data-tab="listen" aria-label="Listen and Pronounce"></section>
+      <section class="view" id="view-write" data-tab="write" aria-label="Write"></section>
+      <section class="view" id="view-vocab" data-tab="vocab" aria-label="Vocab"></section>
+      <section class="view" id="view-profile" data-tab="profile" aria-label="Profile"></section>
+    </main>
+
+    <nav class="tabbar" id="tabbar" aria-label="Main">
+      <button class="tab" data-tab="speak" aria-label="Speak"><span class="tab-ico" data-icon="mic"></span><span class="tab-label">Speak</span></button>
+      <button class="tab" data-tab="listen" aria-label="Listen and Pronounce"><span class="tab-ico" data-icon="headphones"></span><span class="tab-label">Listen</span></button>
+      <button class="tab" data-tab="write" aria-label="Write"><span class="tab-ico" data-icon="pen"></span><span class="tab-label">Write</span></button>
+      <button class="tab" data-tab="vocab" aria-label="Vocab"><span class="tab-ico" data-icon="book"></span><span class="tab-label">Vocab</span></button>
+      <button class="tab" data-tab="profile" aria-label="Profile"><span class="tab-ico" data-icon="user"></span><span class="tab-label">Profile</span></button>
+    </nav>
+
+    <div id="sheetRoot"></div>
+    <div id="toastRoot" aria-live="polite"></div>
+  </div>
+
+  <script src="js/core.js" defer></script>
+  <script src="js/speak.js" defer></script>
+  <script src="js/listen.js" defer></script>
+  <script src="js/write.js" defer></script>
+  <script src="js/vocab.js" defer></script>
+  <script src="js/profile.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
